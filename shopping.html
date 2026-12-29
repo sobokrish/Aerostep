@@ -1417,6 +1417,7 @@
             <a href="#shop" onclick="setCategory('Footwear')">Footwear</a>
             <a href="#shop" onclick="setCategory('Clothing')">Apparel</a>
             <a href="#shop" onclick="setCategory('Rings')">Rings</a>
+            <a href="#shop" onclick="setCategory('Chains')">Chains</a>
         </div>
         <div class="nav-actions">
             <button class="account-button" id="accountButton" type="button" onclick="openAccount()">Login</button>
@@ -1460,6 +1461,7 @@
             <button class="category" type="button" data-category="Clothing">Clothing</button>
             <button class="category" type="button" data-category="Accessories">Accessories</button>
             <button class="category" type="button" data-category="Rings">Rings</button>
+            <button class="category" type="button" data-category="Chains">Chains</button>
             <button class="category" type="button" data-category="Equipment">Equipment</button>
         </div>
 
@@ -1523,6 +1525,17 @@
                 </div>
             </div>
             <div class="products" id="productGrid-rings"></div>
+        </section>
+
+        <section class="product-section" id="section-chains" aria-labelledby="chainsTitle">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">Classic links</div>
+                    <h2 id="chainsTitle">Chains</h2>
+                    <p class="section-description">Retro-inspired chains, all under ₹900.</p>
+                </div>
+            </div>
+            <div class="products" id="productGrid-chains"></div>
         </section>
 
         <section class="product-section" id="section-equipment" aria-labelledby="equipmentTitle">
@@ -1704,6 +1717,9 @@
             { id: 117, name: "Vintage Signet Ring", category: "Rings", sport: "Lifestyle", price: 799, tag: "Antique finish", spec: "MATERIAL: STEEL", rating: 4.7, reviews: 32, image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=700&q=85" },
             { id: 118, name: "Classic Engraved Band", category: "Rings", sport: "Lifestyle", price: 649, tag: "Vintage style", spec: "SIZES: 7-12", rating: 4.6, reviews: 27, image: "https://images.unsplash.com/photo-1603561596112-0a132b757442?auto=format&fit=crop&w=700&q=85" },
             { id: 119, name: "Heritage Crest Ring", category: "Rings", sport: "Lifestyle", price: 899, tag: "Retro detail", spec: "FINISH: ANTIQUE", rating: 4.8, reviews: 41, image: "https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=700&q=85" },
+            { id: 120, name: "Vintage Curb Chain", category: "Chains", sport: "Lifestyle", price: 899, tag: "Classic links", spec: "LENGTH: 55CM", rating: 4.8, reviews: 39, image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=85" },
+            { id: 121, name: "Antique Figaro Chain", category: "Chains", sport: "Lifestyle", price: 799, tag: "Vintage finish", spec: "LINK: FIGARO", rating: 4.7, reviews: 31, image: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=700&q=85" },
+            { id: 122, name: "Retro Pendant Chain", category: "Chains", sport: "Lifestyle", price: 849, tag: "Layering piece", spec: "LENGTH: 60CM", rating: 4.6, reviews: 24, image: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=700&q=85" }
         ];
 
         const productCategories = [
@@ -1711,6 +1727,7 @@
             { name: "Clothing", key: "clothing" },
             { name: "Accessories", key: "accessories" },
             { name: "Rings", key: "rings" },
+            { name: "Chains", key: "chains" },
             { name: "Equipment", key: "equipment" }
         ];
 
