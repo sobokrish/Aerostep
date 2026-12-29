@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aerostep - Nike Sports Store</title>
+    <script>
+        (() => {
+            const savedTheme = localStorage.getItem("uniflixTheme");
+            const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+            document.documentElement.dataset.theme =
+                savedTheme === "light" || savedTheme === "dark"
+                    ? savedTheme
+                    : systemPrefersDark ? "dark" : "light";
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="site.js" defer></script>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "DM Sans", "Segoe UI", sans-serif;
+            color: var(--text);
+            background: var(--page-bg);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .logo,
+        .hero h1,
+        .section-heading h2,
+        .product h3,
+        .activity-card strong {
+            font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .announcement {
+            background: var(--brand-surface);
+            color: var(--brand-contrast);
+            text-align: center;
+            padding: 9px 20px;
+            font-size: 13px;
+            letter-spacing: 0.25px;
+        }
+
+        nav {
+            height: 78px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .logo {
+            color: var(--navy);
+            font-size: 24px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--blue);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cart-button {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid var(--line);
+            background: var(--surface);
+            color: var(--text);
+            border-radius: 8px;
+            padding: 10px 13px;
+            font-weight: 700;
+        }
+
+        .account-button {
+            border: 0;
+            border-radius: 8px;
+            background: transparent;
+            color: var(--blue);
+            padding: 10px 8px;
+            font-weight: 800;
+            max-width: 140px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .cart-count {
+            min-width: 21px;
+            height: 21px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--blue);
+            color: var(--on-brand);
+            font-size: 12px;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, var(--cream), var(--hero-accent));
+            border-top: 1px solid var(--line);
+        }
+
+        .hero-inner {
+            min-height: 470px;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 48px 24px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .eyebrow {
+            color: var(--blue);
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            max-width: 550px;
+            margin: 0 0 18px;
+            color: var(--navy);
+            font-size: clamp(48px, 7vw, 78px);
+            line-height: 0.98;
+            letter-spacing: -1.5px;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            max-width: 480px;
+            color: var(--muted);
+            line-height: 1.7;
+            margin: 0 0 28px;
+        }
+
+        .primary-button {
+            border: 0;
+            border-radius: 8px;
+            background: var(--blue);
+            color: var(--on-brand);
+            padding: 14px 22px;
+            font-weight: 800;
+            transition: all 0.3s ease;
+        }
+
+        .primary-button:hover {
+            background: var(--blue-dark);
+            transform: translateY(-1px);
+        }
+
+        .hero-image {
+            height: 390px;
+            overflow: hidden;
+            border-radius: 18px;
+            background: var(--image-placeholder);
+            box-shadow: var(--shadow-hero);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        main {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 64px 24px 80px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .section-heading h2 {
+            margin: 5px 0 0;
+            color: var(--navy);
+            font-size: 38px;
+            line-height: 1;
+            letter-spacing: -0.4px;
+            text-transform: uppercase;
+        }
+
+        .search-wrap {
+            width: min(280px, 100%);
+        }
+
+        .search-wrap input {
+            width: 100%;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 11px 13px;
+            outline: none;
+        }
+
+        .search-wrap input:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px var(--focus-ring);
+        }
+
+        .categories {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .category {
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: var(--surface);
+            color: var(--text);
+            padding: 8px 15px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .category.active {
+            border-color: var(--navy);
+            background: var(--navy);
+            color: var(--active-contrast);
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+            gap: 22px;
+        }
+
+        .product-section {
+            margin: 0 0 72px;
+            scroll-margin-top: 24px;
+        }
+
+        .product-section .section-heading {
+            margin-bottom: 20px;
+        }
+
+        .section-description {
+            margin: 8px 0 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .empty-results {
+            border: 1px dashed var(--line);
+            border-radius: 12px;
+            color: var(--muted);
+            padding: 28px;
+            text-align: center;
+        }
+
+        .activity-section,
+        .fit-guide {
+            margin-top: 84px;
+        }
+
+        .activity-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+            gap: 16px;
+        }
+
+        .activity-card {
+            min-height: 170px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: space-between;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: var(--surface);
+            padding: 20px;
+            color: var(--text);
+            text-align: left;
+            transition: 0.2s;
+        }
+
+        .activity-card:hover {
+            border-color: var(--blue);
+            box-shadow: var(--shadow-card);
+            transform: translateY(-3px);
+        }
+
+        .activity-card strong {
+            display: block;
+            margin-bottom: 7px;
+            color: var(--navy);
+            font-size: 18px;
+        }
+
+        .activity-card span {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .activity-card .activity-link {
+            margin-top: 18px;
+            color: var(--blue);
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .fit-guide {
+            border-radius: 14px;
+            background: var(--cream);
+            padding: 34px;
+        }
+
+        .fit-guide .section-heading {
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .fit-guide-intro {
+            max-width: 650px;
+            color: var(--muted);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .fit-tips {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+            gap: 18px;
+            margin-top: 24px;
+        }
+
+        .fit-tip {
+            border-radius: 10px;
+            background: var(--surface);
+            padding: 18px;
+        }
+
+        .fit-tip strong {
+            color: var(--navy);
+        }
+
+        .fit-tip p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.55;
+            margin: 8px 0 0;
+        }
+
+        footer {
+            background: var(--navy);
+            color: var(--brand-contrast);
+            padding: 26px 24px;
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        footer p {
+            margin: 4px 0;
+        }
+
+        .product {
+            min-width: 0;
+            padding: 10px 10px 14px;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: var(--surface);
+            box-shadow: var(--shadow-card);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-card-hover);
+        }
+
+        .product-image {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+            border-radius: 12px;
+            background: var(--image-placeholder);
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.35s;
+        }
+
+        .product:hover .product-image img {
+            transform: scale(1.04);
+        }
+
+        .tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            border-radius: 999px;
+            background: var(--tag-bg);
+            color: var(--tag-text);
+            padding: 6px 9px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .offer-tag {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            border-radius: 6px;
+            background: var(--accent);
+            color: var(--tag-text);
+            padding: 7px 10px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .product-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 12px;
+            padding: 13px 4px 0;
+        }
+
+        .product-category {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .product h3 {
+            margin: 0;
+            color: var(--navy);
+            font-size: 21px;
+            line-height: 1.05;
+        }
+
+        .product-price {
+            color: var(--navy);
+            font-size: 16px;
+            font-weight: 800;
+            white-space: nowrap;
+            text-align: right;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 4px 0;
+            font-size: 12px;
+        }
+
+        .rating-stars {
+            color: var(--rating);
+            font-size: 15px;
+            letter-spacing: 1px;
+        }
+
+        .rating-value {
+            color: var(--navy);
+            font-weight: 800;
+        }
+
+        .rating-count {
+            color: var(--muted);
+        }
+
+        .price-original {
+            display: block;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 400;
+            text-decoration: line-through;
+        }
+
+        .offer-status {
+            display: block;
+            margin-top: 5px;
+            color: var(--success);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .add-button {
+            width: 100%;
+            border: 1px solid var(--blue);
+            border-radius: 8px;
+            background: var(--surface);
+            color: var(--blue);
+            margin-top: 12px;
+            padding: 10px;
+            font-weight: 800;
+            transition: all 0.3s ease;
+        }
+
+        .add-button:hover {
+            border-color: var(--blue);
+            background: var(--blue);
+            color: var(--on-brand);
+        }
+
+        .drawer-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 20;
+            background: var(--overlay);
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.25s;
+        }
+
+        .drawer-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .cart-drawer {
+            position: fixed;
+            z-index: 21;
+            top: 0;
+            right: 0;
+            width: min(420px, 92vw);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background: var(--surface);
+            box-shadow: var(--shadow-drawer);
+            transform: translateX(100%);
+            transition: transform 0.25s;
+        }
+
+        .cart-drawer.open {
+            transform: translateX(0);
+        }
+
+        .drawer-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 22px 24px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .drawer-header h2 {
+            margin: 0;
+            font-size: 20px;
+        }
+
+        .close-button {
+            border: 0;
+            background: transparent;
+            color: var(--muted);
+            font-size: 26px;
+            line-height: 1;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px 24px;
+        }
+
+        .empty-cart {
+            height: 100%;
+            display: grid;
+            place-items: center;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 76px 1fr auto;
+            gap: 12px;
+            align-items: center;
+            border-bottom: 1px solid var(--line);
+            padding: 14px 0;
+        }
+
+        .cart-item img {
+            width: 76px;
+            height: 76px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .cart-item h3 {
+            margin: 0 0 7px;
+            font-size: 14px;
+        }
+
+        .cart-item-price {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .quantity {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .quantity button {
+            width: 25px;
+            height: 25px;
+            border: 1px solid var(--line);
+            border-radius: 5px;
+            background: var(--surface);
+        }
+
+        .remove-button {
+            border: 0;
+            background: transparent;
+            color: var(--danger);
+            padding: 4px;
+            font-size: 12px;
+        }
+
+        .drawer-footer {
+            border-top: 1px solid var(--line);
+            padding: 20px 24px 24px;
+        }
+
+        .subtotal {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .savings {
+            display: flex;
+            justify-content: space-between;
+            margin: -5px 0 15px;
+            color: var(--success);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .savings[hidden] {
+            display: none;
+        }
+
+        .account-overlay {
+            position: fixed;
+            z-index: 40;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            padding: 16px;
+            background: var(--overlay-strong);
+        }
+
+        .account-overlay[hidden],
+        [hidden] {
+            display: none !important;
+        }
+
+        .account-panel {
+            position: relative;
+            width: min(420px, 100%);
+            max-height: calc(100vh - 32px);
+            overflow-y: auto;
+            border-radius: 14px;
+            background: var(--surface);
+            padding: 28px;
+            box-shadow: var(--shadow-dialog);
+        }
+
+        .account-panel h2 {
+            margin: 0 0 8px;
+            color: var(--navy);
+            font-size: 25px;
+        }
+
+        .account-description {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.5;
+            margin: 0 0 16px;
+        }
+
+        .demo-note {
+            border-radius: 8px;
+            background: var(--notice-bg);
+            color: var(--notice-text);
+            padding: 10px 12px;
+            font-size: 12px;
+            line-height: 1.5;
+            margin: 0 0 18px;
+        }
+
+        .auth-form input {
+            width: 100%;
+            margin: 0 0 12px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 12px;
+        }
+
+        .auth-form .primary-button {
+            width: 100%;
+            margin-top: 3px;
+        }
+
+        .auth-switch {
+            width: 100%;
+            border: 0;
+            background: transparent;
+            color: var(--blue);
+            padding: 14px 4px 0;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .auth-message {
+            min-height: 18px;
+            margin: 10px 0 0;
+            color: var(--danger);
+            font-size: 13px;
+        }
+
+        .account-welcome {
+            color: var(--muted);
+            line-height: 1.6;
+            margin: 16px 0;
+        }
+
+        .logout-button {
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--surface);
+            color: var(--text);
+            padding: 11px 16px;
+            font-weight: 700;
+        }
+
+        .checkout-button {
+            width: 100%;
+        }
+
+        .checkout-button:disabled {
+            background: var(--disabled);
+            cursor: not-allowed;
+        }
+
+        .toast {
+            position: fixed;
+            z-index: 30;
+            left: 50%;
+            bottom: 25px;
+            border-radius: 8px;
+            background: var(--navy);
+            color: var(--brand-contrast);
+            padding: 12px 18px;
+            box-shadow: var(--shadow-toast);
+            opacity: 0;
+            transform: translate(-50%, 20px);
+            transition: 0.25s;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        @media (max-width: 900px) {
+            .hero-inner {
+                grid-template-columns: 1fr 0.8fr;
+            }
+
+        }
+
+        @media (max-width: 767px) {
+            nav {
+                height: 68px;
+                padding: 0 16px;
+            }
+
+            .hero-inner {
+                min-height: auto;
+                grid-template-columns: 1fr;
+                gap: 30px;
+                padding: 42px 16px;
+            }
+
+            .hero h1 {
+                letter-spacing: -1px;
+            }
+
+            .hero-image {
+                height: 300px;
+            }
+
+            main {
+                padding: 45px 16px 60px;
+            }
+
+            .section-heading {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .search-wrap {
+                width: 100%;
+            }
+
+            .activity-section,
+            .fit-guide {
+                margin-top: 58px;
+            }
+
+            .fit-guide {
+                padding: 24px 18px;
+            }
+
+            .product-image {
+                height: 210px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .cart-label {
+                display: none;
+            }
+
+            #themeLabel {
+                display: none;
+            }
+
+            .theme-toggle {
+                padding: 8px 10px;
+            }
+
+            .products {
+                gap: 14px;
+            }
+
+            .product-image {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body class="storefront">
+    <div class="announcement">Free delivery over ₹1,500 · Demo offers and prices · Aerostep is not affiliated with Nike</div>
+
+    <nav>
+        <a class="logo" href="#">Aero<span>step</span></a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-controls="navLinks" aria-expanded="false">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+        </button>
+        <div class="nav-links" id="navLinks">
+            <a href="#shop">Shop</a>
+            <a href="#shop" onclick="setCategory('Footwear')">Footwear</a>
+            <a href="#shop" onclick="setCategory('Clothing')">Apparel</a>
+        </div>
+        <div class="nav-actions">
+            <button class="account-button" id="accountButton" type="button" onclick="openAccount()">Login</button>
+            <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle color theme">
+                <span id="themeIcon" aria-hidden="true">☾</span>
+                <span id="themeLabel">Dark</span>
+            </button>
+            <button class="cart-button" type="button" onclick="openCart()" aria-label="Open shopping cart">
+                <span class="cart-label">Cart</span>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <div>
+                <div class="eyebrow">Nike sports collection</div>
+                <h1>Gear up for your next move.</h1>
+                <p>Shop Nike footwear, sportswear, accessories and equipment for running, training, basketball and football.</p>
+                <button class="primary-button" type="button" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">
+                    Shop sports gear
+                </button>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85" alt="Athlete training in sportswear" fetchpriority="high" decoding="async">
+            </div>
+        </div>
+    </header>
+
+    <main id="shop">
+        <div class="section-heading">
+            <div>
+                <div class="eyebrow">Nike sports collection</div>
+                <h2>Shop all products</h2>
+            </div>
+            <div class="search-wrap">
+                <input id="searchInput" type="search" placeholder="Search products" aria-label="Search products">
+            </div>
+        </div>
+
+        <div class="categories" id="categories">
+            <button class="category active" type="button" data-category="All">All products</button>
+            <button class="category" type="button" data-category="Footwear">Footwear</button>
+            <button class="category" type="button" data-category="Clothing">Clothing</button>
+            <button class="category" type="button" data-category="Accessories">Accessories</button>
+            <button class="category" type="button" data-category="Equipment">Equipment</button>
+        </div>
+
+        <p class="empty-results" id="noResults" hidden>No products match your search. Try a different search or category.</p>
+
+        <section class="product-section" id="section-footwear" aria-labelledby="footwearTitle">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">Built to move</div>
+                    <h2 id="footwearTitle">Footwear</h2>
+                    <p class="section-description">Fresh picks for every stride, court, and everyday fit.</p>
+                </div>
+            </div>
+            <div class="products" id="productGrid-footwear"></div>
+        </section>
+
+        <section class="product-section" id="section-clothing" aria-labelledby="clothingTitle">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">Made for motion</div>
+                    <h2 id="clothingTitle">Clothing</h2>
+                    <p class="section-description">Training layers and performance pieces for your routine.</p>
+                </div>
+            </div>
+            <div class="products" id="productGrid-clothing"></div>
+        </section>
+
+        <section class="product-section" id="section-accessories" aria-labelledby="accessoriesTitle">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">The finishing touches</div>
+                    <h2 id="accessoriesTitle">Accessories</h2>
+                    <p class="section-description">Carry, pack, and train with the essentials.</p>
+                </div>
+            </div>
+            <div class="products" id="productGrid-accessories"></div>
+        </section>
+
+        <section class="product-section" id="section-equipment" aria-labelledby="equipmentTitle">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">Game on</div>
+                    <h2 id="equipmentTitle">Equipment</h2>
+                    <p class="section-description">Practice and play gear for your next session.</p>
+                </div>
+            </div>
+            <div class="products" id="productGrid-equipment"></div>
+        </section>
+
+        <section class="activity-section" aria-labelledby="activityTitle">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">Choose your game</div>
+                    <h2 id="activityTitle">Shop by sport</h2>
+                </div>
+            </div>
+            <div class="activity-grid">
+                <button class="activity-card" type="button" data-shop-sport="Running">
+                    <div>
+                        <strong>Running</strong>
+                        <span>Footwear, clothing and accessories for your miles.</span>
+                    </div>
+                    <span class="activity-link">Explore running gear →</span>
+                </button>
+                <button class="activity-card" type="button" data-shop-sport="Basketball">
+                    <div>
+                        <strong>Basketball</strong>
+                        <span>Shoes, apparel and accessories for the court.</span>
+                    </div>
+                    <span class="activity-link">Explore basketball gear →</span>
+                </button>
+                <button class="activity-card" type="button" data-shop-sport="Football">
+                    <div>
+                        <strong>Football</strong>
+                        <span>Training essentials and equipment for match day.</span>
+                    </div>
+                    <span class="activity-link">Explore football gear →</span>
+                </button>
+                <button class="activity-card" type="button" data-shop-sport="Training">
+                    <div>
+                        <strong>Training</strong>
+                        <span>Workout footwear, apparel, bags and training gear.</span>
+                    </div>
+                    <span class="activity-link">Explore training gear →</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="fit-guide" aria-labelledby="fitGuideTitle">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">A better fit starts here</div>
+                    <h2 id="fitGuideTitle">Quick gear fit guide</h2>
+                </div>
+                <p class="fit-guide-intro">Use these simple tips when choosing sports gear. Check each product's details and size chart before ordering.</p>
+            </div>
+            <div class="fit-tips">
+                <article class="fit-tip">
+                    <strong>Choose the activity first</strong>
+                    <p>Running, court sports and training gear are designed for different kinds of movement.</p>
+                </article>
+                <article class="fit-tip">
+                    <strong>Check the size chart</strong>
+                    <p>Use the product's own size guide for footwear and apparel, and compare your measurements.</p>
+                </article>
+                <article class="fit-tip">
+                    <strong>Consider your layers</strong>
+                    <p>For sportswear, think about how you plan to layer and move during your activity.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p><strong>Aerostep</strong> — Nike sports collection demo</p>
+        <p>Prices, promotions, ratings, and review counts are sample content for this demo. Aerostep is not affiliated with Nike.</p>
+    </footer>
+
+    <div class="drawer-overlay" id="drawerOverlay" onclick="closeCart()"></div>
+    <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+        <div class="drawer-header">
+            <h2>Your cart</h2>
+            <button class="close-button" type="button" onclick="closeCart()" aria-label="Close cart">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="drawer-footer">
+            <div class="savings" id="savingsRow" hidden>
+                <span>You saved</span>
+                <span id="savings">₹0</span>
+            </div>
+            <div class="subtotal">
+                <span>Subtotal</span>
+                <span id="subtotal">₹0</span>
+            </div>
+            <button class="primary-button checkout-button" id="checkoutButton" type="button" onclick="checkout()" disabled>
+                Checkout
+            </button>
+        </div>
+    </aside>
+
+    <div class="account-overlay" id="accountOverlay" hidden onclick="closeAccount()">
+        <section class="account-panel" role="dialog" aria-modal="true" aria-labelledby="accountTitle" onclick="event.stopPropagation()">
+            <button class="close-button" type="button" onclick="closeAccount()" aria-label="Close account dialog" style="position:absolute;top:18px;right:20px">&times;</button>
+            <h2 id="accountTitle">Welcome to Aerostep</h2>
+            <p class="account-description">Sign in or create an account to continue to checkout.</p>
+            <p class="demo-note">Demo account only: account details are saved in this browser. Do not use a real password.</p>
+
+            <div id="authForms">
+                <form class="auth-form" id="loginForm">
+                    <input id="loginEmail" type="email" autocomplete="email" placeholder="Email address" aria-label="Email address" required>
+                    <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password" required>
+                    <button class="primary-button" type="submit">Sign in</button>
+                    <button class="auth-switch" type="button" onclick="showRegisterForm()">New to Aerostep? Create an account</button>
+                </form>
+
+                <form class="auth-form" id="registerForm" hidden>
+                    <input id="registerName" type="text" autocomplete="name" placeholder="Full name" aria-label="Full name" required>
+                    <input id="registerEmail" type="email" autocomplete="email" placeholder="Email address" aria-label="Email address" required>
+                    <input id="registerPassword" type="password" autocomplete="new-password" placeholder="Password (6 characters minimum)" aria-label="Password (6 characters minimum)" minlength="6" required>
+                    <button class="primary-button" type="submit">Create account</button>
+                    <button class="auth-switch" type="button" onclick="showLoginForm()">Already have an account? Sign in</button>
+                </form>
+                <p class="auth-message" id="authMessage" role="status" aria-live="polite"></p>
+            </div>
+
+            <div id="accountDetails" hidden>
+                <p class="account-welcome" id="accountWelcome"></p>
+                <button class="logout-button" type="button" onclick="logout()">Log out</button>
+            </div>
+        </section>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        const themeToggle = document.getElementById("themeToggle");
+
+        function applyTheme(theme) {
+            const isDark = theme === "dark";
+            document.documentElement.dataset.theme = isDark ? "dark" : "light";
+            themeToggle.setAttribute("aria-pressed", String(isDark));
+            themeToggle.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} mode`);
+            document.getElementById("themeIcon").textContent = isDark ? "☀" : "☾";
+            document.getElementById("themeLabel").textContent = isDark ? "Light" : "Dark";
+        }
+
+        themeToggle.addEventListener("click", () => {
+            const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+            applyTheme(nextTheme);
+            localStorage.setItem("uniflixTheme", nextTheme);
+        });
+
+        applyTheme(document.documentElement.dataset.theme);
+
+        const products = [
+            { id: 101, name: "Nike Vomero Plus", category: "Footwear", sport: "Running", price: 16495, tag: "Max cushion", rating: 4.8, reviews: 136, image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=700&q=85" },
+            { id: 102, name: "Nike Blazer Mid '77", category: "Footwear", sport: "Lifestyle", price: 10495, tag: "Retro icon", rating: 4.7, reviews: 92, image: "https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=700&q=85" },
+            { id: 103, name: "Nike ZoomX Vaporfly 3", category: "Footwear", sport: "Running", price: 26995, tag: "Race day", discountPercent: 15, offerText: "15% OFF", rating: 4.9, reviews: 184, image: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=700&q=85" },
+            { id: 104, name: "Nike Precision 7", category: "Footwear", sport: "Basketball", price: 8495, tag: "Court ready", rating: 4.6, reviews: 73, image: "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=700&q=85" },
+            { id: 105, name: "Nike Dri-FIT ADV Running Jacket", category: "Clothing", sport: "Running", price: 7495, tag: "Weather ready", rating: 4.7, reviews: 64, image: "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=700&q=85" },
+            { id: 106, name: "Nike ACG Trail Pants", category: "Clothing", sport: "Training", price: 8995, tag: "Trail gear", rating: 4.6, reviews: 51, image: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=85" },
+            { id: 107, name: "Nike Pro Dri-FIT Tank", category: "Clothing", sport: "Training", price: 2595, tag: "Workout", discountPercent: 20, offerText: "20% OFF", rating: 4.5, reviews: 82, image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=85" },
+            { id: 108, name: "Nike Tech Fleece Crew", category: "Clothing", sport: "Lifestyle", price: 7995, tag: "Premium layer", rating: 4.8, reviews: 119, image: "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=700&q=85" },
+            { id: 109, name: "Nike Swoosh Wristbands (2-Pack)", category: "Accessories", sport: "Training", price: 895, tag: "2-pack", rating: 4.5, reviews: 38, image: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=85" },
+            { id: 110, name: "Nike Utility Power Duffel", category: "Accessories", sport: "Training", price: 6295, tag: "Room for more", rating: 4.8, reviews: 96, image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=85" },
+            { id: 111, name: "Nike Sportswear Backpack", category: "Accessories", sport: "Lifestyle", price: 4995, tag: "Daily carry", rating: 4.7, reviews: 104, image: "https://images.unsplash.com/photo-1581605405669-fcdf81165afa?auto=format&fit=crop&w=700&q=85" },
+            { id: 112, name: "Nike Everyday Cushioned Crew Socks (3-Pack)", category: "Accessories", sport: "Running", price: 1495, tag: "3-pack", offerType: "bogo", offerText: "Buy 1 Pack, Get 1 Free", rating: 4.8, reviews: 212, image: "https://images.unsplash.com/photo-1586350977771-b3b0abd50c82?auto=format&fit=crop&w=700&q=85" },
+            { id: 113, name: "Nike Academy Soccer Ball", category: "Equipment", sport: "Football", price: 2495, tag: "Match day", rating: 4.6, reviews: 79, image: "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=700&q=85" },
+            { id: 114, name: "Nike Elite Basketball", category: "Equipment", sport: "Basketball", price: 4495, tag: "Indoor / outdoor", rating: 4.9, reviews: 128, image: "https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=700&q=85" },
+            { id: 115, name: "Nike Resistance Band Kit", category: "Equipment", sport: "Training", price: 2495, tag: "Train anywhere", rating: 4.5, reviews: 47, image: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=85" },
+            { id: 116, name: "Nike Training Mat", category: "Equipment", sport: "Training", price: 3495, tag: "Workout essential", rating: 4.6, reviews: 61, image: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=700&q=85" }
+        ];
+
+        const productCategories = [
+            { name: "Footwear", key: "footwear" },
+            { name: "Clothing", key: "clothing" },
+            { name: "Accessories", key: "accessories" },
+            { name: "Equipment", key: "equipment" }
+        ];
+
+        let activeCategory = "All";
+        let activeSport = "All";
+        let cart = JSON.parse(localStorage.getItem("uniflixSportsCart")) || [];
+        let users = JSON.parse(localStorage.getItem("uniflixDemoAccounts")) || [];
+        let currentUser = JSON.parse(sessionStorage.getItem("uniflixDemoUser")) || null;
+        let checkoutAfterLogin = false;
+
+        function formatPrice(price) {
+            return "₹" + price.toLocaleString("en-IN");
+        }
+
+        function getUnitPrice(product) {
+            return product.discountPercent
+                ? Math.round(product.price * (100 - product.discountPercent) / 100)
+                : product.price;
+        }
+
+        function getLinePricing(product, quantity) {
+            if (product.offerType === "bogo") {
+                const freeQuantity = Math.floor(quantity / 2);
+                const savings = freeQuantity * product.price;
+                return {
+                    total: product.price * quantity - savings,
+                    savings,
+                    message: freeQuantity
+                        ? `${freeQuantity} ${freeQuantity === 1 ? "free item" : "free items"}`
+                        : "Add one more for 1 free"
+                };
+            }
+
+            const unitPrice = getUnitPrice(product);
+            return {
+                total: unitPrice * quantity,
+                savings: (product.price - unitPrice) * quantity,
+                message: product.discountPercent ? `${product.discountPercent}% discount applied` : ""
+            };
+        }
+
+        function renderProducts() {
+            const query = document.getElementById("searchInput").value.trim().toLowerCase();
+            let visibleProductCount = 0;
+
+            productCategories.forEach(category => {
+                const section = document.getElementById(`section-${category.key}`);
+                const grid = document.getElementById(`productGrid-${category.key}`);
+                const visibleProducts = products.filter(product => {
+                    const matchesCategory = product.category === category.name;
+                    const matchesActiveCategory = activeCategory === "All" || product.category === activeCategory;
+                    const matchesSport = activeSport === "All" || product.sport === activeSport;
+                    const matchesSearch = `${product.name} ${product.category} ${product.sport}`.toLowerCase().includes(query);
+                    return matchesCategory && matchesActiveCategory && matchesSport && matchesSearch;
+                });
+
+                section.hidden = visibleProducts.length === 0;
+                visibleProductCount += visibleProducts.length;
+                grid.innerHTML = visibleProducts.map(product => `
+                    <article class="product">
+                        <div class="product-image">
+                            <img src="${product.image}" alt="${product.name}" loading="lazy" decoding="async">
+                            <span class="tag">${product.tag}</span>
+                            ${product.offerText ? `<span class="offer-tag">${product.offerText}</span>` : ""}
+                        </div>
+                        <div class="product-details">
+                            <div>
+                                <div class="product-category">${product.category}</div>
+                                <h3>${product.name}</h3>
+                            </div>
+                            <div class="product-price">
+                                ${product.discountPercent ? `<span class="price-original">${formatPrice(product.price)}</span>` : ""}
+                                ${formatPrice(getUnitPrice(product))}
+                            </div>
+                        </div>
+                        <div class="rating" aria-label="${product.rating.toFixed(1)} out of 5 from ${product.reviews} sample ratings">
+                            <span class="rating-stars" aria-hidden="true">★★★★★</span>
+                            <span class="rating-value">${product.rating.toFixed(1)}</span>
+                            <span class="rating-count">(${product.reviews})</span>
+                        </div>
+                        <button class="add-button" type="button" onclick="addToCart(${product.id})">Add to cart</button>
+                    </article>
+                `).join("");
+            });
+
+            document.getElementById("noResults").hidden = visibleProductCount > 0;
+        }
+
+        function setCategory(category) {
+            activeCategory = category;
+            activeSport = "All";
+            updateCategoryButtons();
+            renderProducts();
+            const section = category === "All"
+                ? null
+                : document.getElementById(`section-${category.toLowerCase()}`);
+            const target = section && !section.hidden
+                ? section
+                : document.getElementById("shop");
+            target.scrollIntoView({ behavior: "smooth" });
+        }
+
+        function setSport(sport) {
+            activeSport = sport;
+            activeCategory = "All";
+            updateCategoryButtons();
+            renderProducts();
+            document.getElementById("shop").scrollIntoView({ behavior: "smooth" });
+        }
+
+        function updateCategoryButtons() {
+            document.querySelectorAll(".category").forEach(button => {
+                const selected = button.dataset.category === activeCategory;
+                button.classList.toggle("active", selected);
+                button.setAttribute("aria-pressed", selected);
+            });
+        }
+
+        function addToCart(productId) {
+            const existingItem = cart.find(item => item.id === productId);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ id: productId, quantity: 1 });
+            }
+            saveCart();
+            renderCart();
+            showToast("Added to your cart");
+        }
+
+        function changeQuantity(productId, amount) {
+            const item = cart.find(entry => entry.id === productId);
+            if (!item) return;
+
+            item.quantity += amount;
+            if (item.quantity <= 0) {
+                cart = cart.filter(entry => entry.id !== productId);
+            }
+
+            saveCart();
+            renderCart();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            saveCart();
+            renderCart();
+        }
+
+        function saveCart() {
+            localStorage.setItem("uniflixSportsCart", JSON.stringify(cart));
+        }
+
+        function renderCart() {
+            const container = document.getElementById("cartItems");
+            const count = cart.reduce((total, item) => total + item.quantity, 0);
+            let subtotal = 0;
+            let totalSavings = 0;
+
+            document.getElementById("cartCount").textContent = count;
+            document.getElementById("checkoutButton").disabled = cart.length === 0;
+
+            if (cart.length === 0) {
+                container.innerHTML = '<div class="empty-cart"><div><strong>Your cart is empty</strong><br><br>Add something you love.</div></div>';
+                document.getElementById("subtotal").textContent = formatPrice(0);
+                document.getElementById("savings").textContent = formatPrice(0);
+                document.getElementById("savingsRow").hidden = true;
+                return;
+            }
+
+            container.innerHTML = cart.map(item => {
+                const product = products.find(entry => entry.id === item.id);
+                if (!product) return "";
+                const pricing = getLinePricing(product, item.quantity);
+                subtotal += pricing.total;
+                totalSavings += pricing.savings;
+
+                return `
+                    <div class="cart-item">
+                        <img src="${product.image}" alt="${product.name}" loading="lazy" decoding="async">
+                        <div>
+                            <h3>${product.name}</h3>
+                            <div class="cart-item-price">
+                                ${product.discountPercent ? `<span class="price-original">${formatPrice(product.price)}</span>` : ""}
+                                ${formatPrice(getUnitPrice(product))}
+                                ${pricing.message ? `<span class="offer-status">${pricing.message}</span>` : ""}
+                            </div>
+                            <div class="quantity">
+                                <button type="button" onclick="changeQuantity(${product.id}, -1)" aria-label="Decrease quantity">−</button>
+                                <span>${item.quantity}</span>
+                                <button type="button" onclick="changeQuantity(${product.id}, 1)" aria-label="Increase quantity">+</button>
+                            </div>
+                        </div>
+                        <button class="remove-button" type="button" onclick="removeFromCart(${product.id})">Remove</button>
+                    </div>
+                `;
+            }).join("");
+
+            document.getElementById("subtotal").textContent = formatPrice(subtotal);
+            document.getElementById("savings").textContent = formatPrice(totalSavings);
+            document.getElementById("savingsRow").hidden = totalSavings === 0;
+        }
+
+        function openCart() {
+            document.getElementById("cartDrawer").classList.add("open");
+            document.getElementById("drawerOverlay").classList.add("open");
+        }
+
+        function closeCart() {
+            document.getElementById("cartDrawer").classList.remove("open");
+            document.getElementById("drawerOverlay").classList.remove("open");
+        }
+
+        function checkout() {
+            if (cart.length === 0) return;
+            if (!currentUser) {
+                checkoutAfterLogin = true;
+                openAccount();
+                document.getElementById("authMessage").textContent = "Sign in or create an account to continue to checkout.";
+                return;
+            }
+            showToast("Checkout demo — order ready");
+        }
+
+        function openAccount() {
+            renderAccount();
+            if (!currentUser) showLoginForm();
+            document.getElementById("accountOverlay").hidden = false;
+            document.getElementById("authMessage").textContent = "";
+        }
+
+        function closeAccount() {
+            document.getElementById("accountOverlay").hidden = true;
+            checkoutAfterLogin = false;
+        }
+
+        function showRegisterForm() {
+            document.getElementById("loginForm").hidden = true;
+            document.getElementById("registerForm").hidden = false;
+            document.getElementById("authMessage").textContent = "";
+        }
+
+        function showLoginForm() {
+            document.getElementById("registerForm").hidden = true;
+            document.getElementById("loginForm").hidden = false;
+            document.getElementById("authMessage").textContent = "";
+        }
+
+        function signIn(user) {
+            const continueToCheckout = checkoutAfterLogin;
+            currentUser = { name: user.name, email: user.email };
+            sessionStorage.setItem("uniflixDemoUser", JSON.stringify(currentUser));
+            renderAccount();
+            closeAccount();
+            if (continueToCheckout) {
+                showToast("Signed in. Checkout is ready.");
+            } else {
+                showToast(`Welcome, ${currentUser.name}`);
+            }
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+            const password = document.getElementById("loginPassword").value;
+            const user = users.find(account => account.email === email && account.password === password);
+
+            if (!user) {
+                document.getElementById("authMessage").textContent = "Email or password is incorrect.";
+                return;
+            }
+
+            event.target.reset();
+            signIn(user);
+        }
+
+        function handleRegister(event) {
+            event.preventDefault();
+            const name = document.getElementById("registerName").value.trim();
+            const email = document.getElementById("registerEmail").value.trim().toLowerCase();
+            const password = document.getElementById("registerPassword").value;
+
+            if (users.some(account => account.email === email)) {
+                document.getElementById("authMessage").textContent = "An account with this email already exists.";
+                return;
+            }
+
+            const user = { name, email, password };
+            users.push(user);
+            localStorage.setItem("uniflixDemoAccounts", JSON.stringify(users));
+            event.target.reset();
+            signIn(user);
+        }
+
+        function renderAccount() {
+            document.getElementById("accountButton").textContent = currentUser
+                ? currentUser.name
+                : "Login";
+            document.getElementById("authForms").hidden = Boolean(currentUser);
+            document.getElementById("accountDetails").hidden = !currentUser;
+            if (currentUser) {
+                document.getElementById("accountWelcome").textContent = `Signed in as ${currentUser.email}`;
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            sessionStorage.removeItem("uniflixDemoUser");
+            renderAccount();
+            closeAccount();
+            showToast("You have been signed out.");
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            toast.textContent = message;
+            toast.classList.add("show");
+            clearTimeout(showToast.timeout);
+            showToast.timeout = setTimeout(() => toast.classList.remove("show"), 1800);
+        }
+
+        document.getElementById("searchInput").addEventListener("input", renderProducts);
+        document.getElementById("loginForm").addEventListener("submit", handleLogin);
+        document.getElementById("registerForm").addEventListener("submit", handleRegister);
+
+        document.getElementById("categories").addEventListener("click", event => {
+            if (!(event.target instanceof Element)) return;
+            const button = event.target.closest(".category");
+            if (!button) return;
+            setCategory(button.dataset.category);
+        });
+
+        document.querySelector(".activity-grid").addEventListener("click", event => {
+            if (!(event.target instanceof Element)) return;
+            const card = event.target.closest("[data-shop-sport]");
+            if (!card) return;
+            setSport(card.dataset.shopSport);
+        });
+
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape") closeCart();
+            if (event.key === "Escape") closeAccount();
+        });
+
+        renderProducts();
+        renderCart();
+        renderAccount();
+    </script>
+</body>
+</html>
