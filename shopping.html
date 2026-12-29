@@ -329,6 +329,73 @@
             backdrop-filter: blur(12px);
         }
 
+        .discount-timeline {
+            margin: 0 0 44px;
+            padding: 24px;
+            border: 1px solid var(--line);
+            background: var(--surface);
+        }
+
+        .discount-timeline .section-heading {
+            margin-bottom: 18px;
+        }
+
+        .timeline-item {
+            position: relative;
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            align-items: center;
+            gap: 20px;
+            border: 1px solid var(--line);
+            background: var(--surface);
+            padding: 18px 20px 18px 26px;
+        }
+
+        .timeline-item::before {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 4px;
+            background: var(--line);
+            content: "";
+        }
+
+        .timeline-status {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--success);
+            font-family: "Space Mono", monospace;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .timeline-status::before {
+            width: 10px;
+            height: 10px;
+            flex: 0 0 10px;
+            background: var(--success);
+            content: "";
+        }
+
+        .timeline-copy h3 {
+            margin: 0;
+            color: var(--navy);
+            font-family: "Syne", sans-serif;
+            font-size: 24px;
+            line-height: 1.1;
+            text-transform: uppercase;
+        }
+
+        .timeline-copy p {
+            margin: 5px 0 0;
+            color: var(--muted);
+            font-family: "Space Mono", monospace;
+            font-size: 14px;
+            line-height: 1.5;
         }
 
         .category {
@@ -552,14 +619,16 @@
 
         .offer-tag {
             position: absolute;
-            bottom: 12px;
+            bottom: 52px;
             left: 12px;
-            border-radius: 6px;
             background: var(--accent);
             color: var(--tag-text);
             padding: 7px 10px;
-            font-size: 11px;
+            z-index: 2;
+            font-family: "Space Mono", monospace;
+            font-size: 9px;
             font-weight: 800;
+            text-transform: uppercase;
         }
 
         .product-details {
@@ -1016,6 +1085,15 @@
                 width: 100%;
             }
 
+            .discount-timeline {
+                padding: 16px;
+            }
+
+            .timeline-item {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                padding: 16px 16px 16px 20px;
+            }
 
             .activity-section,
             .fit-guide {
@@ -1130,6 +1208,22 @@
             <button class="category" type="button" data-category="Accessories">Accessories</button>
             <button class="category" type="button" data-category="Equipment">Equipment</button>
         </div>
+
+        <section class="discount-timeline" aria-labelledby="discountTimelineTitle">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">Storewide offer</div>
+                    <h2 id="discountTimelineTitle">Discount timeline</h2>
+                </div>
+            </div>
+            <article class="timeline-item">
+                <div class="timeline-status">Ongoing</div>
+                <div class="timeline-copy">
+                    <h3>10% off all products</h3>
+                    <p>Save on every item in the collection. Existing product offers remain at their better discount.</p>
+                </div>
+            </article>
+        </section>
 
         <p class="empty-results" id="noResults" hidden>No products match your search. Try a different search or category.</p>
 
@@ -1357,22 +1451,26 @@
             return "₹" + price.toLocaleString("en-IN");
         }
 
+        function getDiscountPercent(product) {
+            return Math.max(product.discountPercent || 0, 10);
+        }
+
         function getUnitPrice(product) {
-            return product.discountPercent
-                ? Math.round(product.price * (100 - product.discountPercent) / 100)
-                : product.price;
+            return Math.round(product.price * (100 - getDiscountPercent(product)) / 100);
         }
 
         function getLinePricing(product, quantity) {
             if (product.offerType === "bogo") {
+                const unitPrice = getUnitPrice(product);
                 const freeQuantity = Math.floor(quantity / 2);
-                const savings = freeQuantity * product.price;
+                const total = unitPrice * (quantity - freeQuantity);
+                const savings = product.price * quantity - total;
                 return {
-                    total: product.price * quantity - savings,
+                    total,
                     savings,
-                    message: freeQuantity
-                        ? `${freeQuantity} ${freeQuantity === 1 ? "free item" : "free items"}`
-                        : "Add one more for 1 free"
+                    message: `${getDiscountPercent(product)}% discount applied${freeQuantity
+                        ? ` · ${freeQuantity} ${freeQuantity === 1 ? "free item" : "free items"}`
+                        : " · Add one more for 1 free"}`
                 };
             }
 
@@ -1380,7 +1478,7 @@
             return {
                 total: unitPrice * quantity,
                 savings: (product.price - unitPrice) * quantity,
-                message: product.discountPercent ? `${product.discountPercent}% discount applied` : ""
+                message: `${getDiscountPercent(product)}% discount applied`
             };
         }
 
@@ -1407,6 +1505,7 @@
                             <img src="${product.image}" alt="${product.name}" loading="lazy" decoding="async">
                             <span class="tag">${product.tag}</span>
                             ${product.offerText ? `<span class="offer-tag">${product.offerText}</span>` : ""}
+                                <span class="offer-tag">${product.offerText || `${getDiscountPercent(product)}% OFF`}</span>
                         </div>
                         <div class="product-details">
                             <div>
@@ -1526,7 +1625,7 @@
                         <div>
                             <h3>${product.name}</h3>
                             <div class="cart-item-price">
-                                ${product.discountPercent ? `<span class="price-original">${formatPrice(product.price)}</span>` : ""}
+                                <span class="price-original">${formatPrice(product.price)}</span>
                                 ${formatPrice(getUnitPrice(product))}
                                 ${pricing.message ? `<span class="offer-status">${pricing.message}</span>` : ""}
                             </div>
