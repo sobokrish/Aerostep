@@ -1416,6 +1416,7 @@
             <a href="#shop">Shop</a>
             <a href="#shop" onclick="setCategory('Footwear')">Footwear</a>
             <a href="#shop" onclick="setCategory('Clothing')">Apparel</a>
+            <a href="#shop" onclick="setCategory('Rings')">Rings</a>
         </div>
         <div class="nav-actions">
             <button class="account-button" id="accountButton" type="button" onclick="openAccount()">Login</button>
@@ -1458,6 +1459,7 @@
             <button class="category" type="button" data-category="Footwear">Footwear</button>
             <button class="category" type="button" data-category="Clothing">Clothing</button>
             <button class="category" type="button" data-category="Accessories">Accessories</button>
+            <button class="category" type="button" data-category="Rings">Rings</button>
             <button class="category" type="button" data-category="Equipment">Equipment</button>
         </div>
 
@@ -1510,6 +1512,17 @@
                 </div>
             </div>
             <div class="products" id="productGrid-accessories"></div>
+        </section>
+
+        <section class="product-section" id="section-rings" aria-labelledby="ringsTitle">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">Old-school details</div>
+                    <h2 id="ringsTitle">Vintage rings</h2>
+                    <p class="section-description">Vintage-inspired rings, all under ₹900.</p>
+                </div>
+            </div>
+            <div class="products" id="productGrid-rings"></div>
         </section>
 
         <section class="product-section" id="section-equipment" aria-labelledby="equipmentTitle">
@@ -1688,12 +1701,16 @@
             { id: 114, name: "Nike Elite Basketball", category: "Equipment", sport: "Basketball", price: 4495, tag: "Indoor / outdoor", spec: "SIZE: 7", rating: 4.9, reviews: 128, image: "https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=700&q=85" },
             { id: 115, name: "Nike Resistance Band Kit", category: "Equipment", sport: "Training", price: 2495, tag: "Train anywhere", spec: "RESISTANCE: MED", rating: 4.5, reviews: 47, image: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=85" },
             { id: 116, name: "Nike Training Mat", category: "Equipment", sport: "Training", price: 3495, tag: "Workout essential", spec: "THICKNESS: 5MM", rating: 4.6, reviews: 61, image: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=700&q=85" },
+            { id: 117, name: "Vintage Signet Ring", category: "Rings", sport: "Lifestyle", price: 799, tag: "Antique finish", spec: "MATERIAL: STEEL", rating: 4.7, reviews: 32, image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=700&q=85" },
+            { id: 118, name: "Classic Engraved Band", category: "Rings", sport: "Lifestyle", price: 649, tag: "Vintage style", spec: "SIZES: 7-12", rating: 4.6, reviews: 27, image: "https://images.unsplash.com/photo-1603561596112-0a132b757442?auto=format&fit=crop&w=700&q=85" },
+            { id: 119, name: "Heritage Crest Ring", category: "Rings", sport: "Lifestyle", price: 899, tag: "Retro detail", spec: "FINISH: ANTIQUE", rating: 4.8, reviews: 41, image: "https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=700&q=85" },
         ];
 
         const productCategories = [
             { name: "Footwear", key: "footwear" },
             { name: "Clothing", key: "clothing" },
             { name: "Accessories", key: "accessories" },
+            { name: "Rings", key: "rings" },
             { name: "Equipment", key: "equipment" }
         ];
 
