@@ -591,15 +591,50 @@
             background: var(--image-placeholder);
         }
 
+        .product-image-link {
+            position: absolute;
+            inset: 0;
+            display: block;
+            color: inherit;
+        }
+
         .product-image img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.35s;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        .product:hover .product-image img {
-            transform: scale(1.04);
+        .product-copy-link {
+            display: block;
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .product-image-link:focus-visible,
+        .product-copy-link:focus-visible {
+            outline: 2px solid var(--blue);
+            outline-offset: -3px;
+        }
+
+        .product-copy-link:hover .product-view-link {
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .product-view-link {
+            display: inline-block;
+            margin-top: 10px;
+            color: var(--blue);
+            font-family: "Space Mono", monospace;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .product:hover .product-image img,
+        .product:focus-within .product-image img {
+            transform: scale(1.06);
         }
 
         .tag {
@@ -636,40 +671,60 @@
             justify-content: space-between;
             align-items: end;
             gap: 12px;
-            padding: 13px 4px 0;
+            padding: 14px 0 0;
         }
 
         .product-category {
             color: var(--muted);
-            font-size: 12px;
+            font-family: "Space Mono", monospace;
+            font-size: 10px;
             margin-bottom: 5px;
+            text-transform: uppercase;
         }
 
         .product h3 {
             margin: 0;
             color: var(--navy);
-            font-size: 21px;
-            line-height: 1.05;
+            font-size: 20px;
+            line-height: 1.1;
+            letter-spacing: -0.04em;
         }
 
         .product-price {
-            color: var(--navy);
-            font-size: 16px;
+            color: var(--blue);
+            font-family: "Space Mono", monospace;
+            font-size: 13px;
             font-weight: 800;
             white-space: nowrap;
             text-align: right;
+        }
+
+        .product-spec {
+            display: inline-block;
+            margin-top: 10px;
+            border: 1px solid var(--line);
+            background: #1A1C21;
+            color: var(--muted);
+            padding: 5px 7px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
         }
 
         .rating {
             display: flex;
             align-items: center;
             gap: 6px;
-            padding: 10px 4px 0;
-            font-size: 12px;
+            padding: 10px 0 0;
+            font-family: "Space Mono", monospace;
+            font-size: 10px;
         }
 
         .rating-stars {
             color: var(--rating);
+            font-family: "Syne", sans-serif;
             font-size: 15px;
             letter-spacing: 1px;
         }
@@ -696,26 +751,213 @@
             display: block;
             margin-top: 5px;
             color: var(--success);
-            font-size: 12px;
+            font-family: "Space Mono", monospace;
+            font-size: 10px;
             font-weight: 700;
         }
 
         .add-button {
             width: 100%;
-            border: 1px solid var(--blue);
-            border-radius: 8px;
+            border: 1px solid var(--line);
             background: var(--surface);
-            color: var(--blue);
+            color: var(--text);
             margin-top: 12px;
             padding: 10px;
-            font-weight: 800;
-            transition: all 0.3s ease;
+            font-family: "Space Mono", monospace;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .product-image .add-button {
+            position: absolute;
+            z-index: 1;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            margin: 0;
+            transform: translateY(100%);
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .product:hover .product-image .add-button,
+        .product:focus-within .product-image .add-button {
+            transform: translateY(0);
+        }
+
+        .product-image .add-button:active,
+        .product:hover .product-image .add-button:active {
+            transform: translateY(0) scale(0.97);
+            transition: transform 0.12s ease;
         }
 
         .add-button:hover {
-            border-color: var(--blue);
-            background: var(--blue);
-            color: var(--on-brand);
+            border-color: #3B4049;
+            background: #1A1C21;
+            color: var(--text);
+        }
+
+        .product-dialog {
+            width: min(880px, calc(100% - 32px));
+            max-width: none;
+            max-height: calc(100dvh - 32px);
+            padding: 0;
+            overflow: auto;
+            border: 1px solid var(--line);
+            background: var(--surface);
+            color: var(--text);
+        }
+
+        .product-dialog::backdrop {
+            background: var(--overlay-strong);
+            -webkit-backdrop-filter: blur(4px);
+            backdrop-filter: blur(4px);
+        }
+
+        .product-dialog-close {
+            position: absolute;
+            z-index: 2;
+            top: 12px;
+            right: 12px;
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--line);
+            background: var(--surface);
+        }
+
+        .product-modal-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        }
+
+        .product-modal-image {
+            min-height: 480px;
+            background: var(--image-placeholder);
+        }
+
+        .product-modal-image img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            min-height: 480px;
+            object-fit: cover;
+        }
+
+        .product-modal-info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: clamp(24px, 4vw, 40px);
+        }
+
+        .product-modal-kicker,
+        .product-modal-label,
+        .product-modal-specs dt {
+            color: var(--muted);
+            font-family: "Space Mono", monospace;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .product-modal-info h2 {
+            margin: 18px 36px 8px 0;
+            color: var(--text);
+            font-family: "Unbounded", sans-serif;
+            font-size: clamp(24px, 3vw, 34px);
+            line-height: 1.2;
+        }
+
+        .product-modal-info .rating {
+            padding: 0;
+        }
+
+        .product-modal-price {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            width: 100%;
+            margin-top: 24px;
+            padding: 16px 0;
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .product-modal-price .price-original {
+            margin-top: 4px;
+        }
+
+        .product-modal-current-price {
+            margin-left: auto;
+            color: var(--blue);
+            font-family: "Space Mono", monospace;
+            font-size: 20px;
+            font-weight: 800;
+            text-align: right;
+        }
+
+        .product-modal-offer {
+            display: grid;
+            gap: 5px;
+            width: 100%;
+            margin-top: 16px;
+            padding: 12px;
+            border: 1px solid var(--line);
+            background: #1A1C21;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .product-modal-offer strong {
+            color: var(--blue);
+            font-family: "Space Mono", monospace;
+            font-size: 10px;
+            text-transform: uppercase;
+        }
+
+        .product-modal-subheading {
+            margin: 24px 0 10px;
+            font-family: "Unbounded", sans-serif;
+            font-size: 14px;
+        }
+
+        .product-modal-specs {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            width: 100%;
+            margin: 0;
+            border-top: 1px solid var(--line);
+        }
+
+        .product-modal-specs div {
+            min-width: 0;
+            padding: 12px 10px 12px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .product-modal-specs dt {
+            margin-bottom: 6px;
+        }
+
+        .product-modal-specs dd {
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.4;
+            overflow-wrap: anywhere;
+        }
+
+        .product-modal-add {
+            width: 100%;
+            margin-top: 24px;
+        }
+
+        @media (hover: none) {
+            .product-image .add-button {
+                transform: translateY(0);
+            }
         }
 
         .drawer-overlay {
@@ -1108,6 +1350,16 @@
                 height: 220px;
             }
 
+            .product-modal-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-modal-image,
+            .product-modal-image img {
+                min-height: 0;
+                height: min(38vh, 300px);
+            }
+
             .products {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
@@ -1340,6 +1592,11 @@
         <p>Specifications, prices, promotions, ratings, and review counts are demo content. Aerostep is not affiliated with Nike.</p>
     </footer>
 
+    <dialog class="product-dialog" id="productDialog" aria-labelledby="productDialogTitle" onclick="if (event.target === this) closeProductDetails()">
+        <button class="close-button product-dialog-close" type="button" onclick="closeProductDetails()" aria-label="Close product details">&times;</button>
+        <div id="productDialogContent"></div>
+    </dialog>
+
     <div class="drawer-overlay" id="drawerOverlay" onclick="closeCart()"></div>
     <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
         <div class="drawer-header">
@@ -1415,22 +1672,22 @@
         });
 
         const products = [
-            { id: 101, name: "Nike Vomero Plus", category: "Footwear", sport: "Running", price: 16495, tag: "Max cushion", rating: 4.8, reviews: 136, image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=700&q=85" },
-            { id: 102, name: "Nike Blazer Mid '77", category: "Footwear", sport: "Lifestyle", price: 10495, tag: "Retro icon", rating: 4.7, reviews: 92, image: "https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=700&q=85" },
-            { id: 103, name: "Nike ZoomX Vaporfly 3", category: "Footwear", sport: "Running", price: 26995, tag: "Race day", discountPercent: 15, offerText: "15% OFF", rating: 4.9, reviews: 184, image: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=700&q=85" },
-            { id: 104, name: "Nike Precision 7", category: "Footwear", sport: "Basketball", price: 8495, tag: "Court ready", rating: 4.6, reviews: 73, image: "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=700&q=85" },
-            { id: 105, name: "Nike Dri-FIT ADV Running Jacket", category: "Clothing", sport: "Running", price: 7495, tag: "Weather ready", rating: 4.7, reviews: 64, image: "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=700&q=85" },
-            { id: 106, name: "Nike ACG Trail Pants", category: "Clothing", sport: "Training", price: 8995, tag: "Trail gear", rating: 4.6, reviews: 51, image: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=85" },
-            { id: 107, name: "Nike Pro Dri-FIT Tank", category: "Clothing", sport: "Training", price: 2595, tag: "Workout", discountPercent: 20, offerText: "20% OFF", rating: 4.5, reviews: 82, image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=85" },
-            { id: 108, name: "Nike Tech Fleece Crew", category: "Clothing", sport: "Lifestyle", price: 7995, tag: "Premium layer", rating: 4.8, reviews: 119, image: "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=700&q=85" },
-            { id: 109, name: "Nike Swoosh Wristbands (2-Pack)", category: "Accessories", sport: "Training", price: 895, tag: "2-pack", rating: 4.5, reviews: 38, image: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=85" },
-            { id: 110, name: "Nike Utility Power Duffel", category: "Accessories", sport: "Training", price: 6295, tag: "Room for more", rating: 4.8, reviews: 96, image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=85" },
-            { id: 111, name: "Nike Sportswear Backpack", category: "Accessories", sport: "Lifestyle", price: 4995, tag: "Daily carry", rating: 4.7, reviews: 104, image: "https://images.unsplash.com/photo-1581605405669-fcdf81165afa?auto=format&fit=crop&w=700&q=85" },
-            { id: 112, name: "Nike Everyday Cushioned Crew Socks (3-Pack)", category: "Accessories", sport: "Running", price: 1495, tag: "3-pack", offerType: "bogo", offerText: "Buy 1 Pack, Get 1 Free", rating: 4.8, reviews: 212, image: "https://images.unsplash.com/photo-1586350977771-b3b0abd50c82?auto=format&fit=crop&w=700&q=85" },
-            { id: 113, name: "Nike Academy Soccer Ball", category: "Equipment", sport: "Football", price: 2495, tag: "Match day", rating: 4.6, reviews: 79, image: "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=700&q=85" },
-            { id: 114, name: "Nike Elite Basketball", category: "Equipment", sport: "Basketball", price: 4495, tag: "Indoor / outdoor", rating: 4.9, reviews: 128, image: "https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=700&q=85" },
-            { id: 115, name: "Nike Resistance Band Kit", category: "Equipment", sport: "Training", price: 2495, tag: "Train anywhere", rating: 4.5, reviews: 47, image: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=85" },
-            { id: 116, name: "Nike Training Mat", category: "Equipment", sport: "Training", price: 3495, tag: "Workout essential", rating: 4.6, reviews: 61, image: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=700&q=85" }
+            { id: 101, name: "Nike Vomero Plus", category: "Footwear", sport: "Running", price: 16495, tag: "Max cushion", spec: "WEIGHT: 296G", rating: 4.8, reviews: 136, image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=700&q=85" },
+            { id: 102, name: "Nike Blazer Mid '77", category: "Footwear", sport: "Lifestyle", price: 10495, tag: "Retro icon", spec: "DROP: 8MM", rating: 4.7, reviews: 92, image: "https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=700&q=85" },
+            { id: 103, name: "Nike ZoomX Vaporfly 3", category: "Footwear", sport: "Running", price: 26995, tag: "Race day", spec: "WEIGHT: 190G", discountPercent: 15, offerText: "15% OFF", rating: 4.9, reviews: 184, image: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=700&q=85" },
+            { id: 104, name: "Nike Precision 7", category: "Footwear", sport: "Basketball", price: 8495, tag: "Court ready", spec: "DROP: 8MM", rating: 4.6, reviews: 73, image: "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=700&q=85" },
+            { id: 105, name: "Nike Dri-FIT ADV Running Jacket", category: "Clothing", sport: "Running", price: 7495, tag: "Weather ready", spec: "WEIGHT: 280G", rating: 4.7, reviews: 64, image: "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=700&q=85" },
+            { id: 106, name: "Nike ACG Trail Pants", category: "Clothing", sport: "Training", price: 8995, tag: "Trail gear", spec: "WEIGHT: 320G", rating: 4.6, reviews: 51, image: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=85" },
+            { id: 107, name: "Nike Pro Dri-FIT Tank", category: "Clothing", sport: "Training", price: 2595, tag: "Workout", spec: "WEIGHT: 130G", discountPercent: 20, offerText: "20% OFF", rating: 4.5, reviews: 82, image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=85" },
+            { id: 108, name: "Nike Tech Fleece Crew", category: "Clothing", sport: "Lifestyle", price: 7995, tag: "Premium layer", spec: "WEIGHT: 410G", rating: 4.8, reviews: 119, image: "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=700&q=85" },
+            { id: 109, name: "Nike Swoosh Wristbands (2-Pack)", category: "Accessories", sport: "Training", price: 895, tag: "2-pack", spec: "PACK: 02", rating: 4.5, reviews: 38, image: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=85" },
+            { id: 110, name: "Nike Utility Power Duffel", category: "Accessories", sport: "Training", price: 6295, tag: "Room for more", spec: "CAPACITY: 58L", rating: 4.8, reviews: 96, image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=85" },
+            { id: 111, name: "Nike Sportswear Backpack", category: "Accessories", sport: "Lifestyle", price: 4995, tag: "Daily carry", spec: "CAPACITY: 24L", rating: 4.7, reviews: 104, image: "https://images.unsplash.com/photo-1581605405669-fcdf81165afa?auto=format&fit=crop&w=700&q=85" },
+            { id: 112, name: "Nike Everyday Cushioned Crew Socks (3-Pack)", category: "Accessories", sport: "Running", price: 1495, tag: "3-pack", spec: "PACK: 03", offerType: "bogo", offerText: "Buy 1 Pack, Get 1 Free", rating: 4.8, reviews: 212, image: "https://images.unsplash.com/photo-1586350977771-b3b0abd50c82?auto=format&fit=crop&w=700&q=85" },
+            { id: 113, name: "Nike Academy Soccer Ball", category: "Equipment", sport: "Football", price: 2495, tag: "Match day", spec: "SIZE: 5", rating: 4.6, reviews: 79, image: "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=700&q=85" },
+            { id: 114, name: "Nike Elite Basketball", category: "Equipment", sport: "Basketball", price: 4495, tag: "Indoor / outdoor", spec: "SIZE: 7", rating: 4.9, reviews: 128, image: "https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=700&q=85" },
+            { id: 115, name: "Nike Resistance Band Kit", category: "Equipment", sport: "Training", price: 2495, tag: "Train anywhere", spec: "RESISTANCE: MED", rating: 4.5, reviews: 47, image: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=85" },
+            { id: 116, name: "Nike Training Mat", category: "Equipment", sport: "Training", price: 3495, tag: "Workout essential", spec: "THICKNESS: 5MM", rating: 4.6, reviews: 61, image: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=700&q=85" },
         ];
 
         const productCategories = [
@@ -1482,6 +1739,61 @@
             };
         }
 
+        function openProductDetails(productId, event) {
+            event.preventDefault();
+            const product = products.find(item => item.id === productId);
+            if (!product) {
+                showToast("Product details are unavailable");
+                return;
+            }
+
+            const offerDescription = product.offerType === "bogo"
+                ? `${product.offerText} and ${getDiscountPercent(product)}% off each paid item.`
+                : `${product.offerText || `${getDiscountPercent(product)}% off`} applied.`;
+            document.getElementById("productDialogContent").innerHTML = `
+                <div class="product-modal-grid">
+                    <div class="product-modal-image">
+                        <img src="${product.image}" alt="${product.name}" decoding="async">
+                    </div>
+                    <div class="product-modal-info">
+                        <div class="product-modal-kicker">${product.category} / ${product.sport}</div>
+                        <h2 id="productDialogTitle">${product.name}</h2>
+                        <div class="rating" aria-label="${product.rating.toFixed(1)} out of 5 from ${product.reviews} sample ratings">
+                            <span class="rating-stars" aria-hidden="true">★★★★★</span>
+                            <span class="rating-value">${product.rating.toFixed(1)}</span>
+                            <span class="rating-count">(${product.reviews} sample ratings)</span>
+                        </div>
+                        <div class="product-modal-price">
+                            <div>
+                                <span class="product-modal-label">Original price</span>
+                                <span class="price-original">${formatPrice(product.price)}</span>
+                            </div>
+                            <strong class="product-modal-current-price">${formatPrice(getUnitPrice(product))}</strong>
+                        </div>
+                        <div class="product-modal-offer">
+                            <strong>Current offer</strong>
+                            <span>${offerDescription}</span>
+                        </div>
+                        <h3 class="product-modal-subheading">Product details</h3>
+                        <dl class="product-modal-specs">
+                            <div><dt>Category</dt><dd>${product.category}</dd></div>
+                            <div><dt>Activity</dt><dd>${product.sport}</dd></div>
+                            <div><dt>Feature</dt><dd>${product.tag}</dd></div>
+                            <div><dt>Specification</dt><dd>${product.spec}</dd></div>
+                        </dl>
+                        <button class="primary-button product-modal-add" type="button" onclick="addToCart(${product.id})">
+                            Add to cart — ${formatPrice(getUnitPrice(product))}
+                        </button>
+                    </div>
+                </div>
+            `;
+            document.getElementById("productDialog").showModal();
+        }
+
+        function closeProductDetails() {
+            document.getElementById("productDialog").close();
+        }
+
         function renderProducts() {
             const query = document.getElementById("searchInput").value.trim().toLowerCase();
             let visibleProductCount = 0;
@@ -1502,27 +1814,32 @@
                 grid.innerHTML = visibleProducts.map(product => `
                     <article class="product">
                         <div class="product-image">
-                            <img src="${product.image}" alt="${product.name}" loading="lazy" decoding="async">
-                            <span class="tag">${product.tag}</span>
-                            ${product.offerText ? `<span class="offer-tag">${product.offerText}</span>` : ""}
+                            <a class="product-image-link" href="#productDetails" onclick="openProductDetails(${product.id}, event)" aria-label="View details for ${product.name}">
+                                <img src="${product.image}" alt="" loading="lazy" decoding="async">
+                                <span class="tag">${product.tag}</span>
                                 <span class="offer-tag">${product.offerText || `${getDiscountPercent(product)}% OFF`}</span>
+                            </a>
+                            <button class="add-button" type="button" onclick="addToCart(${product.id})">Add to cart</button>
                         </div>
-                        <div class="product-details">
-                            <div>
-                                <div class="product-category">${product.category}</div>
-                                <h3>${product.name}</h3>
+                        <a class="product-copy-link" href="#productDetails" onclick="openProductDetails(${product.id}, event)" aria-label="View details for ${product.name}">
+                            <div class="product-details">
+                                <div>
+                                    <div class="product-category">${product.category}</div>
+                                    <h3>${product.name}</h3>
+                                </div>
+                                <div class="product-price">
+                                    <span class="price-original">${formatPrice(product.price)}</span>
+                                    ${formatPrice(getUnitPrice(product))}
+                                </div>
                             </div>
-                            <div class="product-price">
-                                ${product.discountPercent ? `<span class="price-original">${formatPrice(product.price)}</span>` : ""}
-                                ${formatPrice(getUnitPrice(product))}
+                            <span class="product-spec">${product.spec}</span>
+                            <div class="rating" aria-label="${product.rating.toFixed(1)} out of 5 from ${product.reviews} sample ratings">
+                                <span class="rating-stars" aria-hidden="true">★★★★★</span>
+                                <span class="rating-value">${product.rating.toFixed(1)}</span>
+                                <span class="rating-count">(${product.reviews})</span>
                             </div>
-                        </div>
-                        <div class="rating" aria-label="${product.rating.toFixed(1)} out of 5 from ${product.reviews} sample ratings">
-                            <span class="rating-stars" aria-hidden="true">★★★★★</span>
-                            <span class="rating-value">${product.rating.toFixed(1)}</span>
-                            <span class="rating-count">(${product.reviews})</span>
-                        </div>
-                        <button class="add-button" type="button" onclick="addToCart(${product.id})">Add to cart</button>
+                            <span class="product-view-link">View details &rarr;</span>
+                        </a>
                     </article>
                 `).join("");
             });
@@ -1782,8 +2099,11 @@
         });
 
         document.addEventListener("keydown", event => {
-            if (event.key === "Escape") closeCart();
-            if (event.key === "Escape") closeAccount();
+            if (event.key !== "Escape") return;
+            closeCart();
+            closeAccount();
+            const productDialog = document.getElementById("productDialog");
+            if (productDialog.open) closeProductDetails();
         });
 
         renderProducts();
